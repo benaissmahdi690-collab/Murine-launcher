@@ -30,6 +30,8 @@ import app.murinelauncher.settings.SettingsHomeFragment
 import app.murinelauncher.settings.SettingsIconsFragment
 import app.murinelauncher.settings.SettingsQsbFragment
 import app.murinelauncher.theme.ThemeOverride
+import app.murinelauncher.widget.search.QsbCapsuleStyle
+import app.murinelauncher.widget.search.QsbHomePosition
 import app.murinelauncher.widget.search.SearchProvider
 import app.murinelauncher.widget.smartspace.GlanceProvider
 import app.murinelauncher.widget.smartspace.SmartspaceMode
@@ -429,6 +431,12 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
         val QSB_ALPHA = backedUpItem(SettingsQsbFragment.SEARCH_BAR_ALPHA, 100)
         @JvmField
         val QSB_BUBBLE_ALPHA = backedUpItem(SettingsQsbFragment.SEARCH_BUBBLE_ALPHA, 90)
+        @JvmField
+        val QSB_CAPSULE_STYLE = backedUpItem(SettingsQsbFragment.CAPSULE_STYLE, QsbCapsuleStyle.GLASS)
+        @JvmField
+        val QSB_SHOW_CLOCK_DATE = backedUpItem(SettingsHomeFragment.QSB_SHOW_CLOCK_DATE, true)
+        @JvmField
+        val QSB_HOME_POSITION = backedUpItem(SettingsHomeFragment.QSB_HOME_POSITION, QsbHomePosition.BELOW_ICONS)
         @JvmField
         val SMARTSPACE_MODE = backedUpItem("pref_smartspace_mode", SmartspaceMode.MURINE_CLOCK, EncryptionType.ENCRYPTED)
         @JvmField

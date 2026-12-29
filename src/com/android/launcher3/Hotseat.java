@@ -329,7 +329,26 @@ public class Hotseat extends CellLayout implements Insettable {
 
         int bottom = b - t - dp.getQsbOffsetY();
         int top = bottom - dp.hotseatQsbHeight;
-        mQsb.layout(left, top, right, bottom);
+        setClipChildren(false);
+        setClipToPadding(false);
+
+        app.murinelauncher.widget.search.QsbHomePosition pos =
+                com.android.launcher3.LauncherPrefs.QSB_HOME_POSITION.get(getContext());
+        if (pos == app.murinelauncher.widget.search.QsbHomePosition.ABOVE_ICONS) {
+            int gap = Math.round(getResources().getDisplayMetrics().density * 10f);
+            bottom = getPaddingTop() - gap;
+            top = bottom - dp.hotseatQsbHeight;
+            mQsb.layout(left, top, right, bottom);
+            mQsb.setTranslationY(0f);
+        } else if (pos == app.murinelauncher.widget.search.QsbHomePosition.TOP) {
+            mQsb.layout(left, top, right, bottom);
+            int topOffsetPx = dp.getInsets().top
+                    + Math.round(getResources().getDisplayMetrics().density * 12f);
+            mQsb.setTranslationY(topOffsetPx - (t + top));
+        } else {
+            mQsb.layout(left, top, right, bottom);
+            mQsb.setTranslationY(0f);
+        }
     }
 
     /**

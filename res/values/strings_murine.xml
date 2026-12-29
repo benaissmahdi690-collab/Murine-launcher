@@ -193,6 +193,25 @@
     <string name="pref_clear_custom_icons_confirm_message">This will reset all per-app icon pack overrides to the global setting.</string>
     <string name="pref_clear_custom_icons_toast">Custom icons cleared</string>
 
+    <!-- Floating search capsule -->
+    <string name="pref_qsb_capsule_style_title">Capsule style</string>
+    <string name="qsb_capsule_style_glass">Glass</string>
+    <string name="qsb_capsule_style_glass_summary">Continuous glass refraction across the full capsule width</string>
+    <string name="qsb_capsule_style_frosted">Frosted</string>
+    <string name="qsb_capsule_style_frosted_summary">Smooth uniform blur behind the capsule</string>
+    <string name="qsb_capsule_style_material">Material</string>
+    <string name="qsb_capsule_style_material_summary">Solid surface without blur or distortion</string>
+
+    <string name="pref_qsb_show_clock_date_title">Show clock and date in capsule</string>
+    <string name="pref_qsb_show_clock_date_summary">Display time and date inside the home screen floating capsule</string>
+    <string name="pref_qsb_home_position_title">Home capsule position</string>
+    <string name="qsb_home_position_below_icons">Below icons</string>
+    <string name="qsb_home_position_below_icons_summary">At the bottom edge of the screen below the dock</string>
+    <string name="qsb_home_position_above_icons">Above icons</string>
+    <string name="qsb_home_position_above_icons_summary">Above the bottom dock icon row</string>
+    <string name="qsb_home_position_top">Top of screen</string>
+    <string name="qsb_home_position_top_summary">Pinned near the top of the home screen</string>
+
     <!-- Misc -->
     <string name="pref_default_launcher_title">Default launcher</string>
     <string name="pref_restart_title">Restart</string>

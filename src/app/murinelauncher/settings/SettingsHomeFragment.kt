@@ -16,6 +16,7 @@ import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import app.murinelauncher.receiver.ScreenOffAdminReceiver
 import app.murinelauncher.widget.radio.RadioGroupPreference
+import app.murinelauncher.widget.search.QsbHomePosition
 import app.murinelauncher.widget.smartspace.SmartspaceMode
 import app.murinelauncher.service.MurineAccessibilityService
 import app.murinelauncher.settings.common.AbstractSettingsFragment
@@ -38,6 +39,8 @@ public final class SettingsHomeFragment: AbstractSettingsFragment() {
         const val DOUBLE_TAP_TO_SLEEP: String = "pref_double_tap_to_sleep"
         const val SWIPE_DOWN_NOTIFICATIONS: String = "pref_swipe_down_notifications"
         const val SMARTSPACE_MODE: String = "pref_smartspace_mode"
+        const val QSB_SHOW_CLOCK_DATE: String = "pref_qsb_show_clock_date"
+        const val QSB_HOME_POSITION: String = "pref_qsb_home_position"
         private const val REQUEST_DEVICE_ADMIN = 1001
 
         @JvmStatic @RequiresApi(Build.VERSION_CODES.P)
@@ -136,6 +139,20 @@ public final class SettingsHomeFragment: AbstractSettingsFragment() {
                 return true
             }
             SWIPE_DOWN_NOTIFICATIONS -> return true
+            QSB_SHOW_CLOCK_DATE -> {
+                preference.setDefaultValue(LauncherPrefs.QSB_SHOW_CLOCK_DATE.defaultValue)
+                return true
+            }
+            QSB_HOME_POSITION -> {
+                preference as RadioGroupPreference
+                preference.asEnum(QsbHomePosition::class.java).apply {
+                    setDefaultValue(LauncherPrefs.QSB_HOME_POSITION.defaultValue)
+                    setTextProvider { c, pos -> pos.getDisplayName(c) }
+                    setSummaryProvider { c, pos -> pos.getSummary(c) }
+                    setIconProvider { c, pos -> AppCompatResources.getDrawable(c, pos.iconRes) }
+                }
+                return true
+            }
             SMARTSPACE_MODE -> {
                 preference as RadioGroupPreference
                 preference.asEnum(SmartspaceMode::class.java).apply {

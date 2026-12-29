@@ -193,6 +193,25 @@
     <string name="pref_clear_custom_icons_confirm_message">ستتم إعادة تعيين جميع تخصيصات الأيقونات لكل تطبيق إلى الإعداد العام.</string>
     <string name="pref_clear_custom_icons_toast">تم مسح الأيقونات المخصصة</string>
 
+    <!-- Floating search capsule -->
+    <string name="pref_qsb_capsule_style_title">نمط الكبسولة العائمة</string>
+    <string name="qsb_capsule_style_glass">زجاجي</string>
+    <string name="qsb_capsule_style_glass_summary">انكسار وتشويه زجاجي متصل عبر كامل عرض الكبسولة</string>
+    <string name="qsb_capsule_style_frosted">زجاج مسنفر</string>
+    <string name="qsb_capsule_style_frosted_summary">ضبابية ناعمة ومتجانسة خلف الكبسولة</string>
+    <string name="qsb_capsule_style_material">مادي</string>
+    <string name="qsb_capsule_style_material_summary">سطح صلب واضح بدون تشويه أو تمويه</string>
+
+    <string name="pref_qsb_show_clock_date_title">إظهار الساعة والتاريخ في الكبسولة</string>
+    <string name="pref_qsb_show_clock_date_summary">عرض الوقت والتاريخ داخل الكبسولة العائمة في الشاشة الرئيسية</string>
+    <string name="pref_qsb_home_position_title">موضع كبسولة الشاشة الرئيسية</string>
+    <string name="qsb_home_position_below_icons">أسفل الأيقونات</string>
+    <string name="qsb_home_position_below_icons_summary">أسفل شاشة الهاتف تحت شريط الأيقونات</string>
+    <string name="qsb_home_position_above_icons">فوق الأيقونات</string>
+    <string name="qsb_home_position_above_icons_summary">فوق شريط الأيقونات السفلي (الـ Dock)</string>
+    <string name="qsb_home_position_top">أعلى الشاشة</string>
+    <string name="qsb_home_position_top_summary">مثبتة أعلى الشاشة الرئيسية</string>
+
     <!-- Misc -->
     <string name="pref_default_launcher_title">المشغّل الافتراضي</string>
     <string name="pref_restart_title">إعادة التشغيل</string>

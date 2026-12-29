@@ -55,6 +55,19 @@
             android:persistent="true"
             app:showPreviewIcon="false"/>
 
+        <SwitchPreferenceCompat
+            android:key="pref_qsb_show_clock_date"
+            android:title="@string/pref_qsb_show_clock_date_title"
+            android:summary="@string/pref_qsb_show_clock_date_summary"
+            android:defaultValue="true"
+            android:persistent="true" />
+
+        <app.murinelauncher.widget.radio.RadioGroupPreference
+            android:key="pref_qsb_home_position"
+            android:title="@string/pref_qsb_home_position_title"
+            android:persistent="true"
+            app:showPreviewIcon="false"/>
+
         <com.android.settingslib.widget.ExpandablePreference
             android:title="@string/pref_group_grid_size_title"
             android:summary="@string/pref_group_grid_size_desc">

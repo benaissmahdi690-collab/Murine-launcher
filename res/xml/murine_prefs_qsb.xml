@@ -38,6 +38,11 @@
         android:persistent="false" />
 
     <PreferenceCategory android:title="@string/pref_subcategory_appearance">
+        <app.murinelauncher.widget.radio.RadioGroupPreference
+            android:key="qsb_capsule_style"
+            android:title="@string/pref_qsb_capsule_style_title"
+            android:persistent="true"
+            app:showPreviewIcon="false"/>
         <SwitchPreferenceCompat
             android:key="qsb_enable_lens"
             android:title="@string/pref_qsb_enable_lens_title"

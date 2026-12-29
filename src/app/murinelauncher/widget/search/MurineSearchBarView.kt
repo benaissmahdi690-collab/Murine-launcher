@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.speech.RecognizerIntent
 import android.util.AttributeSet
@@ -13,10 +14,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.Interpolator
-import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.TextClock
 import android.widget.TextView
 import com.android.app.animation.Interpolators
 import com.android.launcher3.Launcher
@@ -27,7 +28,8 @@ import com.android.launcher3.R
 import com.android.launcher3.views.ActivityContext
 
 /**
- * Material You QPR3-style search bar for the Murine launcher.
+ * Material You QPR3-style search bar for the Murine launcher with unified
+ * GLASS / FROSTED / MATERIAL floating capsule backdrop and optional clock/date.
  */
 class MurineSearchBarView @JvmOverloads constructor(
     context: Context,
@@ -43,6 +45,12 @@ class MurineSearchBarView @JvmOverloads constructor(
     private val searchPlate: View
     private val searchPrompt: String
 
+    private val capsuleBackdrop: QsbCapsuleBackdropView
+    private val contentLayer: View
+    private val clockDateContainer: View
+    private val clockView: TextClock
+    private val dateView: TextClock
+
     private val containerBg: View
     private val barBg: View
     private val circleBg: View
@@ -53,6 +61,12 @@ class MurineSearchBarView @JvmOverloads constructor(
         clipToPadding = false
         LayoutInflater.from(context).inflate(R.layout.murine_search_bar, this, true)
         searchPrompt = context.resources.getString(R.string.murine_voice_search_prompt)
+
+        capsuleBackdrop = findViewById(R.id.murine_search_capsule_backdrop)
+        contentLayer = findViewById(R.id.murine_search_content_layer)
+        clockDateContainer = findViewById(R.id.murine_search_clock_date_container)
+        clockView = findViewById(R.id.murine_search_clock)
+        dateView = findViewById(R.id.murine_search_date)
 
         containerBg = findViewById<View>(R.id.murine_search_container_bg)
         barBg = findViewById<View>(R.id.murine_search_bar_bg)
@@ -65,8 +79,23 @@ class MurineSearchBarView @JvmOverloads constructor(
         assistantSearchButton = findViewById(R.id.murine_assistant_search_btn)
         searchPlate = findViewById(R.id.murine_search_plate)
 
+        ensureCrispForeground()
         refreshProvider()
         setupClickListeners()
+    }
+
+    /** Guarantees text, clock, date, and icon layers never receive RenderEffect blur or refraction. */
+    private fun ensureCrispForeground() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            contentLayer.setRenderEffect(null)
+            searchLogo.setRenderEffect(null)
+            searchHint.setRenderEffect(null)
+            micButton.setRenderEffect(null)
+            lensButton.setRenderEffect(null)
+            assistantSearchButton.setRenderEffect(null)
+            clockView.setRenderEffect(null)
+            dateView.setRenderEffect(null)
+        }
     }
 
     private fun updateHint() {
@@ -197,23 +226,37 @@ class MurineSearchBarView @JvmOverloads constructor(
         SearchProvider.load(context)
         searchLogo.setImageResource(SearchProvider.current.iconRes)
         lensButton.visibility = if (LauncherPrefs.QSB_SHOW_LENS.get(context)) View.VISIBLE else View.GONE
+        clockDateContainer.visibility = if (LauncherPrefs.QSB_SHOW_CLOCK_DATE.get(context)) View.VISIBLE else View.GONE
         updateHint()
-        var alpha = LauncherPrefs.QSB_ALPHA.get(context) / 100f
-        val alphaLayer1 = DECELERATE_OUTER.getInterpolation(alpha)
+
+        val alpha = LauncherPrefs.QSB_ALPHA.get(context) / 100f
         val innerAlpha = alpha * DECELERATE_INNER.getInterpolation(alpha)
 
         this.alpha = 1f * Interpolators.DECELERATE.getInterpolation(alpha)
-        containerBg.alpha = alphaLayer1
-        barBg.alpha = innerAlpha
+        capsuleBackdrop.style = LauncherPrefs.QSB_CAPSULE_STYLE.get(context)
+        capsuleBackdrop.surfaceOpacity = alpha
+        runCatching {
+            val launcher = ActivityContext.lookupContext<Launcher>(context)
+            capsuleBackdrop.setBackdropSource(launcher.workspace)
+        }
+        containerBg.visibility = View.GONE
+        barBg.visibility = View.GONE
         circleBg.alpha = innerAlpha
+        ensureCrispForeground()
+        capsuleBackdrop.invalidate()
     }
 
     private val prefListener = LauncherPrefChangeListener { key ->
         when (key) {
             LauncherPrefs.QSB_SEARCH_PROVIDER.sharedPrefKey,
             LauncherPrefs.QSB_SHOW_LENS.sharedPrefKey,
-            LauncherPrefs.QSB_ALPHA.sharedPrefKey -> {
+            LauncherPrefs.QSB_ALPHA.sharedPrefKey,
+            LauncherPrefs.QSB_CAPSULE_STYLE.sharedPrefKey,
+            LauncherPrefs.QSB_SHOW_CLOCK_DATE.sharedPrefKey -> {
                 post { refreshProvider() }
+            }
+            LauncherPrefs.QSB_HOME_POSITION.sharedPrefKey -> {
+                post { (parent as? View)?.requestLayout() }
             }
         }
     }
@@ -223,8 +266,13 @@ class MurineSearchBarView @JvmOverloads constructor(
         LauncherPrefs.get(context).addListener(
             prefListener,
             LauncherPrefs.QSB_SEARCH_PROVIDER,
-            LauncherPrefs.QSB_SHOW_LENS
+            LauncherPrefs.QSB_SHOW_LENS,
+            LauncherPrefs.QSB_ALPHA,
+            LauncherPrefs.QSB_CAPSULE_STYLE,
+            LauncherPrefs.QSB_SHOW_CLOCK_DATE,
+            LauncherPrefs.QSB_HOME_POSITION
         )
+        post { refreshProvider() }
     }
 
     override fun onDetachedFromWindow() {
@@ -232,7 +280,11 @@ class MurineSearchBarView @JvmOverloads constructor(
         LauncherPrefs.get(context).removeListener(
             prefListener,
             LauncherPrefs.QSB_SEARCH_PROVIDER,
-            LauncherPrefs.QSB_SHOW_LENS
+            LauncherPrefs.QSB_SHOW_LENS,
+            LauncherPrefs.QSB_ALPHA,
+            LauncherPrefs.QSB_CAPSULE_STYLE,
+            LauncherPrefs.QSB_SHOW_CLOCK_DATE,
+            LauncherPrefs.QSB_HOME_POSITION
         )
     }
 

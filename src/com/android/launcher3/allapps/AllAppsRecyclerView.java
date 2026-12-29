@@ -75,6 +75,17 @@ public class AllAppsRecyclerView extends FastScrollRecyclerView {
     private final AllAppsFastScrollHelper mFastScrollHelper;
     private int mCumulativeVerticalScroll;
     private ConstraintLayout mLetterList;
+    private @Nullable CapsuleScrollListener mCapsuleScrollListener;
+
+    /** Notifies the floating drawer capsule of scroll events to morph and refresh refraction. */
+    public interface CapsuleScrollListener {
+        void onCapsuleScrolled(int dy);
+        void onCapsuleScrollStateChanged(int newState);
+    }
+
+    public void setCapsuleScrollListener(@Nullable CapsuleScrollListener listener) {
+        mCapsuleScrollListener = listener;
+    }
 
     protected AlphabeticalAppsList<?> mApps;
 
@@ -95,6 +106,8 @@ public class AllAppsRecyclerView extends FastScrollRecyclerView {
         super(context, attrs, defStyleAttr);
         mNumAppsPerRow = LauncherAppState.getIDP(context).numColumns;
         mFastScrollHelper = new AllAppsFastScrollHelper(this);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     /**
@@ -175,12 +188,18 @@ public class AllAppsRecyclerView extends FastScrollRecyclerView {
                 logCumulativeVerticalScroll();
                 break;
         }
+        if (mCapsuleScrollListener != null) {
+            mCapsuleScrollListener.onCapsuleScrollStateChanged(state);
+        }
     }
 
     @Override
     public void onScrolled(int dx, int dy) {
         super.onScrolled(dx, dy);
         mCumulativeVerticalScroll += dy;
+        if (mCapsuleScrollListener != null) {
+            mCapsuleScrollListener.onCapsuleScrolled(dy);
+        }
     }
 
     /**

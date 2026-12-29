@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Outer container background -->
+    <!-- Dedicated capsule background layer receiving AGSL glass refraction / blur / material fill -->
+    <app.murinelauncher.widget.search.QsbCapsuleBackdropView
+        android:id="@+id/murine_search_capsule_backdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Outer container background (legacy layer kept for alpha compatibility) -->
     <View
         android:id="@+id/murine_search_container_bg"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/murine_search_container_bg" />
+        android:background="@drawable/murine_search_container_bg"
+        android:visibility="gone" />
 
-    <!-- Inner content: search plate + circle search button -->
+    <!-- Inner content: search plate + circle search button (always RenderEffect-free) -->
     <LinearLayout
+        android:id="@+id/murine_search_content_layer"
         android:layout_width="match_parent"
         android:layout_height="@dimen/murine_search_plate_height"
         android:layout_gravity="center"
@@ -23,12 +31,13 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <!-- Inner card background -->
+            <!-- Inner card background (hidden when using QsbCapsuleBackdropView) -->
             <View
                 android:id="@+id/murine_search_bar_bg"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/murine_search_bar_bg" />
+                android:background="@drawable/murine_search_bar_bg"
+                android:visibility="gone" />
 
             <!-- Search plate content -->
             <LinearLayout
@@ -45,6 +54,40 @@
                     android:contentDescription="@string/murine_search_button_desc"
                     android:scaleType="fitCenter"
                     android:tint="@color/murine_search_icon_tint" />
+
+                <!-- Optional clock and date inside home screen floating capsule -->
+                <LinearLayout
+                    android:id="@+id/murine_search_clock_date_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingEnd="8dp"
+                    android:visibility="visible">
+
+                    <TextClock
+                        android:id="@+id/murine_search_clock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:format12Hour="h:mm"
+                        android:format24Hour="HH:mm"
+                        android:includeFontPadding="false"
+                        android:singleLine="true"
+                        android:textColor="@color/murine_search_hint_color"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextClock
+                        android:id="@+id/murine_search_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:format12Hour="EEE, d MMM"
+                        android:format24Hour="EEE, d MMM"
+                        android:includeFontPadding="false"
+                        android:singleLine="true"
+                        android:textColor="@color/murine_search_hint_color"
+                        android:textSize="10sp" />
+                </LinearLayout>
 
                 <!-- Hint text area -->
                 <TextView

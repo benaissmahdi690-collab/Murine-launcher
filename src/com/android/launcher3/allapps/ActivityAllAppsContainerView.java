@@ -283,12 +283,14 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
         mFastScroller.setPopupView(findViewById(R.id.fast_scroller_popup));
         mFastScrollLetterLayout = findViewById(R.id.scroll_letter_layout);
         setClipChildren(false);
+        setClipToPadding(false);
 
         mSearchContainer = inflateSearchBar();
         if (!isSearchBarFloating()) {
             // Add the search box above everything else in this container (if the flag is enabled,
             // it's added to drag layer in onAttach instead).
             addView(mSearchContainer);
+            mSearchContainer.bringToFront();
             // The search container is visually at the top of the all apps UI, and should thus be
             // focused by default. It's added to end of the children list, so it needs to be
             // explicitly marked as focused by default.
@@ -1283,7 +1285,18 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
                 topPadding += getResources().getDimensionPixelSize(
                         R.dimen.all_apps_additional_top_padding_floating_search);
             }
-            setPadding(grid.allAppsLeftRightMargin, topPadding, grid.allAppsLeftRightMargin, 0);
+            // Keep RecyclerView spanning from top=0 behind the floating capsule; use paddingTop for resting offset.
+            if (grid.shouldShowAllAppsOnSheet()) {
+                setPadding(grid.allAppsLeftRightMargin, topPadding, grid.allAppsLeftRightMargin, 0);
+            } else {
+                setPadding(grid.allAppsLeftRightMargin, 0, grid.allAppsLeftRightMargin, 0);
+                mAH.get(AdapterHolder.MAIN).mPadding.top = Math.max(mAH.get(AdapterHolder.MAIN).mPadding.top, insets.top + topPadding);
+                mAH.get(AdapterHolder.MAIN).applyPadding();
+                if (mAH.get(AdapterHolder.WORK).mRecyclerView != null) {
+                    mAH.get(AdapterHolder.WORK).mPadding.top = Math.max(mAH.get(AdapterHolder.WORK).mPadding.top, insets.top + topPadding);
+                    mAH.get(AdapterHolder.WORK).applyPadding();
+                }
+            }
         }
         InsettableFrameLayout.dispatchInsets(this, insets);
     }

@@ -12,6 +12,7 @@ import app.murinelauncher.settings.common.AbstractSettingsFragment
 import app.murinelauncher.widget.CustomSeekBarPreference
 import app.murinelauncher.widget.radio.RadioGroupPreference
 import app.murinelauncher.widget.search.MurineSearchBoxView
+import app.murinelauncher.widget.search.QsbCapsuleStyle
 import app.murinelauncher.widget.search.SearchProvider
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
@@ -29,6 +30,7 @@ public final class SettingsQsbFragment: AbstractSettingsFragment() {
         const val SEARCH_BUBBLE_BLUR: String = "qsb_box_blur"
         const val SEARCH_BAR_ALPHA: String = "qsb_bar_alpha"
         const val SEARCH_BUBBLE_ALPHA: String = "qsb_box_alpha"
+        const val CAPSULE_STYLE: String = "qsb_capsule_style"
         const val SEARCH_HISTORY_SIZE: String = "qsb_history_size"
         const val CLEAR_HISTORY: String = "qsb_clear_history"
         const val BLUR_WARNING: String = "pref_blur_warning"
@@ -120,6 +122,16 @@ public final class SettingsQsbFragment: AbstractSettingsFragment() {
             SEARCH_BAR_ALPHA -> {
                 preference as CustomSeekBarPreference
                 preference.setDefaultValue(LauncherPrefs.QSB_ALPHA.defaultValue)
+                return true
+            }
+            CAPSULE_STYLE -> {
+                preference as RadioGroupPreference
+                preference.asEnum(QsbCapsuleStyle::class.java).apply {
+                    setDefaultValue(LauncherPrefs.QSB_CAPSULE_STYLE.defaultValue)
+                    setTextProvider { ctx, style -> style.getDisplayName(ctx) }
+                    setSummaryProvider { ctx, style -> style.getSummary(ctx) }
+                    setIconProvider { ctx, style -> AppCompatResources.getDrawable(ctx, style.iconRes) }
+                }
                 return true
             }
             SEARCH_BUBBLE_ALPHA -> {
