@@ -34,12 +34,11 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+        with:
+          gradle-version: '9.7.1'
 
       - name: Build assembleAospWithoutQuickstepDebug
-        run: ./gradlew assembleAospWithoutQuickstepDebug --stacktrace
+        run: gradle assembleAospWithoutQuickstepDebug --stacktrace
 
       - name: Prepare APK and SHA-256 checksum
         id: prepare_apk
